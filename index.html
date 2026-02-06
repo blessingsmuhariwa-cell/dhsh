@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Queen 💍</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #05050a;
+            --reze-pink: #ff00cc;
+            --reze-blue: #3333ff;
+            --sunflower: #ffdb58;
+            --glow: 0 0 15px #ff00cc;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            background-color: var(--bg-deep);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Cinematic Film Grain Overlay */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* Movie Letterbox Bars */
+        .letterbox {
+            position: fixed;
+            left: 0; width: 100%; height: 5vh;
+            background: black;
+            z-index: 99;
+        }
+        .top-bar { top: 0; }
+        .bottom-bar { bottom: 0; }
+
+        #canvas { position: fixed; top: 0; left: 0; z-index: -1; }
+
+        .section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1.2s ease-out;
+        }
+
+        .section.visible { opacity: 1; transform: translateY(0); }
+
+        .chapter-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            color: var(--reze-pink);
+            text-shadow: var(--glow);
+            margin: 0;
+        }
+
+        .letter-text {
+            max-width: 650px;
+            font-size: 1.15rem;
+            line-height: 2;
+            white-space: pre-line;
+            color: #eee;
+            font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+        }
+
+        .highlight { color: var(--reze-pink); font-weight: 600; text-shadow: 0 0 5px var(--reze-pink); }
+
+        /* Infinity Pulse */
+        .infinity-box {
+            position: relative;
+            display: inline-block;
+            font-size: 2.5rem;
+            margin-top: 20px;
+        }
+        .infinity-symbol {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 5rem;
+            opacity: 0.1;
+            color: var(--reze-pink);
+            animation: pulse 2s infinite alternate;
+        }
+
+        #timer {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            color: var(--reze-blue);
+            text-shadow: 0 0 10px var(--reze-blue);
+            margin-top: 20px;
+        }
+
+        .btn {
+            background: none;
+            border: 2px solid var(--reze-pink);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn:hover { background: var(--reze-pink); box-shadow: var(--glow); }
+
+        #us-photo {
+            max-width: 100%;
+            border-radius: 15px;
+            display: none;
+            margin-top: 20px;
+            border: 1px solid var(--reze-pink);
+            box-shadow: var(--glow);
+        }
+
+        @keyframes pulse { from { transform: translate(-50%, -50%) scale(0.9); opacity: 0.1; } to { transform: translate(-50%, -50%) scale(1.1); opacity: 0.3; } }
+    </style>
+</head>
+<body>
+
+    <div class="letterbox top-bar"></div>
+    <div class="letterbox bottom-bar"></div>
+    <canvas id="canvas"></canvas>
+
+    <div class="section">
+        <h1 class="chapter-title">To My Queen...</h1>
+        <div id="timer">Loading our story...</div>
+        <p style="margin-top: 50px; font-size: 0.8rem; letter-spacing: 4px; opacity: 0.6;">SCROLL TO PLAY</p>
+    </div>
+
+    <div class="section">
+        <div class="letter-text">
+            my dearest <span class="highlight">Mrs M</span> 🥺❤️💍🦢🦋
+
+            from the moment I noticed you, I had no idea I was looking at the woman who would change my life forever. what started as simple msgs between two people who had chemistry became the safest place my heart has ever known🥺🫶🏼
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="letter-text">
+            since the day we made it official on <span class="highlight">3 November 2024</span>, you have been more than just my girlfriend, you became my peace, my best friend, my home and the love I once prayed for without even realizing it.♡
+
+            we have crossed distance, faced ups and downs, shared laughter, wiped each other's tears and created memories that still replay in my mind like my favorite movie. 
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="letter-text">
+            from our shy first meeting to our late night talks, our adventures, the games we played, the walks we took and the quiet moments where nothing else mattered but us , every single second with you is a chapter I would relive an <span class="highlight">infinity</span> times😭❤️🦋
+
+            you have seen me at my strongest and at my most vulnerable, yet you never let go of my hand. your patience, your effort, your sacrifices and the way you continue to choose me remind me every day how blessed I am to call you mine🥺❤️😭
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="letter-text">
+            thank you for loving me loudly, for believing in us, for travelling miles just to be in my arms and for standing besides me even when life wasn't easy. what we have is not ordinary—it is rare, it is real and it is ours.
+
+            on this Valentine's day I don't just celebrate our love... I celebrate you. The woman who walked into my life and made it brighter, softer and more meaningful 🌻
+
+            I promise to keep choosing you, to keep growing with you and to keep building the beautiful story that is only just beginning.
+        </div>
+        
+        <div class="infinity-box">
+            <div class="infinity-symbol">∞</div>
+            <span style="font-family: 'Dancing Script'; font-size: 3rem; color: var(--reze-pink);">X♡</span>
+        </div>
+    </div>
+
+    <div class="section">
+        <button class="btn" onclick="document.getElementById('us-photo').style.display='block'; window.scrollTo(0,document.body.scrollHeight);">Our Memory 💍</button>
+        <img src="us.jpg" id="us-photo" alt="Ace and His Queen">
+        
+        <div style="font-family: 'Dancing Script', cursive; font-size: 2.5rem; margin-top: 40px; color: var(--reze-pink);">
+            forever yoursss<br>
+            <span class="highlight">Mr M</span> 🥺❤️💍🦢🫶🏼
+        </div>
+    </div>
+
+    <script>
+        // --- TIMER LOGIC ---
+        const startDate = new Date("November 3, 2024 00:00:00").getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const diff = now - startDate;
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diff % (1000 * 60)) / 1000);
+            document.getElementById('timer').innerHTML = `${d}d : ${h}h : ${m}m : ${s}s`;
+        }, 1000);
+
+        // --- SCROLL OBSERVER ---
+        const obs = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.2 });
+        document.querySelectorAll('.section').forEach(s => obs.observe(s));
+
+        // --- REZE SPARKS & SUNFLOWER PETALS ---
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        function createPart(x, y, isSunflower = false) {
+            return {
+                x, y,
+                vx: (Math.random()-0.5)*8,
+                vy: (Math.random()-0.5)*8,
+                size: Math.random()*4 + 2,
+                color: isSunflower ? '#ffdb58' : '#ff00cc',
+                life: 1
+            };
+        }
+
+        window.addEventListener('mousedown', (e) => {
+            const isSunflower = window.scrollY > (document.body.scrollHeight * 0.7);
+            for(let i=0; i<12; i++) particles.push(createPart(e.clientX, e.clientY, isSunflower));
+        });
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, i) => {
+                p.x += p.vx; p.y += p.vy; p.life -= 0.015;
+                ctx.fillStyle = p.color;
+                ctx.globalAlpha = p.life;
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI*2); ctx.fill();
+                if(p.life <= 0) particles.splice(i, 1);
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>
